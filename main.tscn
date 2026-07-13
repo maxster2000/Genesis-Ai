@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://b0jhcy74yk6ct"]
+
+[node name="Node3D" type="Node3D" unique_id=342844461]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=670917937]
+transform = Transform3D(1, 0, 0, 0, 0.02411056, 0.9997093, 0, -0.9997093, 0.02411056, 0, 2.8499236, 0)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=819212279]
+size = Vector3(50, 0.1, 50)

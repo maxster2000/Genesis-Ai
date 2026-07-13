@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://cdd4v5ir4cdpq"]
+
+[ext_resource type="Script" uid="uid://bb0w6d30k022" path="res://grabber.gd" id="1_036b0"]
+[ext_resource type="Script" uid="uid://bh2aio74asvjj" path="res://god_console.gd" id="1_aqk2v"]
+[ext_resource type="Script" uid="uid://b5rwo8o67d8jr" path="res://spawn_manager.gd" id="2_036b0"]
+[ext_resource type="Script" uid="uid://dyn6qs6w6prfk" path="res://toolbox.gd" id="2_dwbse"]
+[ext_resource type="Script" uid="uid://b63rvbtvxfbuj" path="res://flying_camera.gd" id="3_dwbse"]
+[ext_resource type="Script" uid="uid://6gn8drwgwcg3" path="res://ai_manager.gd" id="4_pkg7o"]
+
+[node name="world" type="Node3D" unique_id=1022664141]
+script = ExtResource("1_036b0")
+
+[node name="Ground" type="CSGBox3D" parent="." unique_id=1406687007]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5592346, -0.123468876, -0.8173828)
+size = Vector3(232, 0.01, 212.688)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=692815944]
+transform = Transform3D(1, 0, 0, 0, 0.27917612, 0.96023995, 0, -0.96023995, 0.27917612, 0, 4.94734, -0.037988663)
+sky_mode = 1
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1088900468]
+
+[node name="ProgressBar" type="ProgressBar" parent="UI" unique_id=1030885932]
+offset_right = 1150.0
+offset_bottom = 59.0
+
+[node name="Control" type="Control" parent="UI" unique_id=20090672]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1155.0
+offset_bottom = 654.0
+script = ExtResource("1_aqk2v")
+
+[node name="TextEdit" type="TextEdit" parent="UI/Control" unique_id=1405319105]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 5.9210005
+anchor_top = 3.5980003
+anchor_right = 21.162
+anchor_bottom = 9.9470005
+offset_left = -6796.7554
+offset_top = -1796.0923
+offset_right = -23314.111
+offset_bottom = -5858.003
+backspace_deletes_composite_character_enabled = true
+
+[node name="ToolboxPanel" type="Control" parent="UI" unique_id=329933534]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 1.0
+offset_top = 8.0
+offset_right = 336.0
+offset_bottom = 657.0
+script = ExtResource("2_dwbse")
+
+[node name="SpawnedObjects" type="Node3D" parent="UI" unique_id=1122189256]
+script = ExtResource("2_036b0")
+
+[node name="StatusLabel" type="Label" parent="UI" unique_id=240946106]
+offset_left = 227.0
+offset_top = 55.0
+offset_right = 912.0
+offset_bottom = 179.0
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1763618348]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1799865, 0)
+script = ExtResource("3_dwbse")
+
+[node name="AIManager" type="Node" parent="." unique_id=1866651665]
+script = ExtResource("4_pkg7o")
